@@ -13,11 +13,11 @@ export function isValidEmail(email: string): boolean {
   
   // Additional validation checks
   if (email.length > 254) return false; // RFC 5321 maximum length
-  if (email.startsWith('.') || email.endsWith('.')) return false;
   if (email.includes('..')) return false; // No consecutive dots
   
   const parts = email.split('@');
   if (parts.length !== 2) return false;
+  if (parts[0].startsWith('.') || parts[0].endsWith('.')) return false;
   if (parts[0].length > 64) return false; // Local part max length
   if (parts[1].length > 255) return false; // Domain max length
   

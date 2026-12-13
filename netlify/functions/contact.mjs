@@ -1,4 +1,5 @@
-const MAX_BODY_BYTES = 8 * 1024;
+// Allow up to six JSON bytes per UTF-16 code unit plus the field names and separators.
+const MAX_BODY_BYTES = 36 * 1024;
 const MAX_LENGTHS = {
   name: 100,
   email: 254,
@@ -9,7 +10,7 @@ const MAX_LENGTHS = {
 const EMAIL_PATTERN = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
 
 const jsonResponse = (status, message, extraHeaders = {}) =>
-  new Response(JSON.stringify({ message }), {
+  new Response(JSON.stringify({ ok: status >= 200 && status < 300, message }), {
     status,
     headers: {
       'Cache-Control': 'no-store',
@@ -52,8 +53,8 @@ export function validateContactPayload(payload) {
     !domain ||
     localPart.length > 64 ||
     domain.length > 255 ||
-    email.startsWith('.') ||
-    email.endsWith('.') ||
+    localPart.startsWith('.') ||
+    localPart.endsWith('.') ||
     email.includes('..') ||
     !EMAIL_PATTERN.test(email)
   ) {
@@ -77,8 +78,8 @@ export default async function contact(request) {
     return jsonResponse(403, 'Invalid request origin.');
   }
 
-  const contentType = request.headers.get('Content-Type') || '';
-  if (!contentType.toLowerCase().startsWith('application/json')) {
+  const contentType = request.headers.get('Content-Type')?.split(';', 1)[0].trim().toLowerCase();
+  if (contentType !== 'application/json') {
     return jsonResponse(415, 'Content-Type must be application/json.');
   }
 
@@ -87,15 +88,30 @@ export default async function contact(request) {
     return jsonResponse(413, 'Request is too large.');
   }
 
-  let rawBody;
-  try {
-    rawBody = await request.text();
-  } catch {
-    return jsonResponse(400, 'Invalid request body.');
-  }
+  if (!request.body) return jsonResponse(400, 'Invalid request body.');
 
-  if (new TextEncoder().encode(rawBody).byteLength > MAX_BODY_BYTES) {
-    return jsonResponse(413, 'Request is too large.');
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder('utf-8', { fatal: true });
+  let rawBody = '';
+  let bytesRead = 0;
+  try {
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+
+      bytesRead += value.byteLength;
+      if (bytesRead > MAX_BODY_BYTES) {
+        void reader.cancel().catch(() => {});
+        return jsonResponse(413, 'Request is too large.');
+      }
+      rawBody += decoder.decode(value, { stream: true });
+    }
+    rawBody += decoder.decode();
+  } catch {
+    void reader.cancel().catch(() => {});
+    return jsonResponse(400, 'Invalid request body.');
+  } finally {
+    reader.releaseLock();
   }
 
   let payload;

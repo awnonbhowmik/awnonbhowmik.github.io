@@ -88,10 +88,10 @@ export default function Contact() {
       });
 
       const result = (await response.json().catch(() => null)) as
-        | { message?: string }
+        | { ok?: boolean; message?: string }
         | null;
 
-      if (!response.ok) {
+      if (!response.ok || result?.ok !== true) {
         if (response.status === 429) {
           setStatus('Too many submissions. Please wait a minute and try again.');
           return;
@@ -121,7 +121,10 @@ export default function Contact() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12">
           {/* Contact Form */}
           <div className="bg-gray-800 p-4 sm:p-8 rounded-lg shadow-lg min-h-[430px] sm:min-h-[400px] flex flex-col">
-            <form onSubmit={handleSubmit} className="space-y-6 flex-1 flex flex-col">
+            <form action="/api/contact" method="post" onSubmit={handleSubmit} className="space-y-6 flex-1 flex flex-col">
+              <noscript>
+                <p className="text-sm text-gray-300">Enable JavaScript to send a message through this form.</p>
+              </noscript>
               <div className="sr-only" aria-hidden="true">
                 <label htmlFor="website">Leave this field empty</label>
                 <input

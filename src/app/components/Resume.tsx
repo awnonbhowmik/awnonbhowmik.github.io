@@ -1,18 +1,29 @@
+import Image from 'next/image';
 import {
   FaGraduationCap,
   FaBriefcase,
-  FaCalendarAlt,
-  FaUniversity,
-  FaLaptopCode,
-  FaChalkboardTeacher,
 } from 'react-icons/fa';
+
+const organizations = {
+  ctu: { name: 'Colorado Technical University', logo: 'colorado-technical-university.webp' },
+  csuGlobal: { name: 'Colorado State University Global Campus', logo: 'csu-global.webp' },
+  york: { name: 'CUNY York College', logo: 'york-college.webp' },
+  bmcc: { name: 'CUNY Borough of Manhattan Community College', logo: 'bmcc.webp' },
+  dhaka: { name: 'University of Dhaka, Bangladesh', logo: 'university-of-dhaka.webp' },
+  varsity: { name: 'Varsity Tutors', logo: 'varsity-tutors.webp' },
+  usps: { name: 'United States Postal Service', logo: 'usps.webp' },
+  nycDoe: { name: 'New York City Department of Education', logo: 'nyc-department-of-education.webp' },
+  ssc: { name: 'SS&C Technologies', logo: 'ssc-technologies.webp' },
+  garden: { name: 'The Garden School', logo: 'garden-school.webp' },
+} as const;
+
+type OrganizationId = keyof typeof organizations;
 
 interface EducationEntry {
   degree: string;
   field: string;
-  institution: string;
+  organization: OrganizationId;
   date: string;
-  icon: React.ReactNode;
   honors?: string[];
 }
 
@@ -23,8 +34,7 @@ interface ExperienceRole {
 }
 
 interface ExperienceEntry {
-  organization: string;
-  icon: React.ReactNode;
+  organization: OrganizationId;
   roles: ExperienceRole[];
 }
 
@@ -32,9 +42,8 @@ const education: EducationEntry[] = [
   {
     degree: 'Doctor of Computer Science',
     field: 'Specialization: Cybersecurity and Information Assurance',
-    institution: 'Colorado Technical University',
+    organization: 'ctu',
     date: 'Mar 2025 – Jul 2028 (expected)',
-    icon: <FaUniversity size={28} />,
     honors: [
       'Dissertation: Privacy-Preserving Cybersecurity Threat Detection',
     ],
@@ -42,9 +51,8 @@ const education: EducationEntry[] = [
   {
     degree: 'Master of Science',
     field: 'Data Analytics and Cybersecurity',
-    institution: 'Colorado State University Global Campus',
+    organization: 'csuGlobal',
     date: 'Aug 2023 – Mar 2025',
-    icon: <FaUniversity size={28} />,
     honors: [
       "Dean's List — graduated with highest honors, GPA 4.0",
     ],
@@ -52,9 +60,8 @@ const education: EducationEntry[] = [
   {
     degree: 'Bachelor of Science',
     field: 'Mathematics and Computer Science',
-    institution: 'CUNY York College',
+    organization: 'york',
     date: 'Jan 2018 – Dec 2019',
-    icon: <FaUniversity size={28} />,
     honors: [
       "Dean's List",
     ],
@@ -62,9 +69,8 @@ const education: EducationEntry[] = [
   {
     degree: 'Associate of Science',
     field: 'Mathematics',
-    institution: 'CUNY Borough of Manhattan Community College',
+    organization: 'bmcc',
     date: 'Jan 2014 – Aug 2015',
-    icon: <FaUniversity size={28} />,
     honors: [
       "Dean's List — three occasions; perfect GPA in major coursework",
       'Ernesto Malave Merit Scholarship, University Student Senate of CUNY, 2015',
@@ -74,9 +80,8 @@ const education: EducationEntry[] = [
   {
     degree: 'Bachelor of Science — Pure Mathematics',
     field: 'Did not complete',
-    institution: 'University of Dhaka, Bangladesh',
+    organization: 'dhaka',
     date: '2009 – 2012',
-    icon: <FaUniversity size={28} />,
     honors: [
       'University Math Olympiad Champion, 2011',
       'Invited to set Olympiad questions for the 2014 and 2015 events',
@@ -86,8 +91,7 @@ const education: EducationEntry[] = [
 
 const experience: ExperienceEntry[] = [
   {
-    organization: 'Varsity Tutors',
-    icon: <FaChalkboardTeacher size={28} />,
+    organization: 'varsity',
     roles: [
       {
         title: 'Mathematics Tutor',
@@ -111,8 +115,7 @@ const experience: ExperienceEntry[] = [
     ],
   },
   {
-    organization: 'United States Postal Service',
-    icon: <FaLaptopCode size={28} />,
+    organization: 'usps',
     roles: [
       {
         title: 'Computer Systems Analyst — Programmer',
@@ -137,8 +140,7 @@ const experience: ExperienceEntry[] = [
     ],
   },
   {
-    organization: 'New York City Department of Education',
-    icon: <FaChalkboardTeacher size={28} />,
+    organization: 'nycDoe',
     roles: [
       {
         title: 'Substitute Teacher',
@@ -153,8 +155,7 @@ const experience: ExperienceEntry[] = [
     ],
   },
   {
-    organization: 'SS&C Technologies',
-    icon: <FaLaptopCode size={28} />,
+    organization: 'ssc',
     roles: [
       {
         title: 'Application Developer',
@@ -168,8 +169,7 @@ const experience: ExperienceEntry[] = [
     ],
   },
   {
-    organization: 'The Garden School',
-    icon: <FaChalkboardTeacher size={28} />,
+    organization: 'garden',
     roles: [
       {
         title: 'Guest Teacher — Mathematics & Life Science',
@@ -182,8 +182,7 @@ const experience: ExperienceEntry[] = [
     ],
   },
   {
-    organization: 'CUNY Borough of Manhattan Community College',
-    icon: <FaChalkboardTeacher size={28} />,
+    organization: 'bmcc',
     roles: [
       {
         title: 'Mathematics Tutor',
@@ -215,8 +214,7 @@ const experience: ExperienceEntry[] = [
     ],
   },
   {
-    organization: 'CUNY York College',
-    icon: <FaLaptopCode size={28} />,
+    organization: 'york',
     roles: [
       {
         title: 'College Assistant — Computer Lab',
@@ -231,103 +229,85 @@ const experience: ExperienceEntry[] = [
   },
 ];
 
-export default function Resume() {
-  const renderEducationCard = (edu: EducationEntry, key: string | number) => (
-    <div key={key} className="min-w-0 bg-gray-800 p-4 sm:p-6 rounded-lg shadow hover:shadow-lg motion-safe:transition-shadow">
-      <div className="text-accent mb-3" aria-hidden="true">{edu.icon}</div>
-      <h4 className="text-lg font-semibold leading-snug wrap-break-word text-white">{edu.degree}</h4>
-      <p className="text-accent text-sm leading-relaxed wrap-break-word mt-0.5">{edu.field}</p>
-      <p className="text-gray-300 leading-relaxed wrap-break-word mt-1">{edu.institution}</p>
-      <p className="flex items-start text-gray-400 text-sm leading-relaxed mt-2">
-        <FaCalendarAlt className="mr-2 mt-0.5 shrink-0" aria-hidden="true" />
-        <span className="min-w-0">{edu.date}</span>
-      </p>
-      {edu.honors && edu.honors.length > 0 && (
-        <ul className="mt-3 space-y-1">
-          {edu.honors.map((h, i) => (
-            <li key={i} className="flex gap-2 text-[15px] sm:text-base text-gray-400 leading-relaxed">
-              <span className="text-accent shrink-0 mt-0.5" aria-hidden="true">—</span>
-              <span className="min-w-0 wrap-break-word">{h}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-
-  const renderExperienceCard = (exp: ExperienceEntry, key: string | number) => {
-    const hasRoleTimeline = exp.roles.length > 1;
-
-    return (
-      <div key={key} className="min-w-0 bg-gray-800 p-4 sm:p-6 rounded-lg shadow hover:shadow-lg motion-safe:transition-shadow">
-        <div className="text-accent mb-3" aria-hidden="true">{exp.icon}</div>
-        <h4 className="text-lg font-semibold leading-snug wrap-break-word text-white mb-4">{exp.organization}</h4>
-
-        <ol>
-          {exp.roles.map((role, roleIndex) => (
-            <li
-              key={`${role.title}-${role.date}`}
-              className={hasRoleTimeline ? 'relative pl-6 pb-6 last:pb-0' : 'relative'}
-            >
-              {hasRoleTimeline && (
-                <>
-                  <span
-                    className="absolute left-0 top-1.5 h-2.5 w-2.5 rounded-full bg-accent ring-4 ring-gray-800"
-                    aria-hidden="true"
-                  />
-                  {roleIndex < exp.roles.length - 1 && (
-                    <span
-                      className="absolute left-1 top-4 -bottom-2 w-px bg-accent/50"
-                      aria-hidden="true"
-                    />
-                  )}
-                </>
-              )}
-              <h5 className="font-semibold leading-snug wrap-break-word text-gray-100">{role.title}</h5>
-              <p className={`flex items-start text-gray-400 text-sm leading-relaxed mt-1 ${role.bullets.length > 0 ? 'mb-3' : ''}`}>
-                <FaCalendarAlt className="mr-2 mt-0.5 shrink-0" aria-hidden="true" />
-                <span className="min-w-0">{role.date}</span>
-              </p>
-              {role.bullets.length > 0 && (
-                <ul className="space-y-2">
-                  {role.bullets.map((bullet, bulletIndex) => (
-                    <li key={bulletIndex} className="flex gap-2 text-[15px] sm:text-base text-gray-400 leading-relaxed">
-                      <span className="text-accent mt-1 shrink-0" aria-hidden="true">—</span>
-                      <span className="min-w-0 wrap-break-word">{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          ))}
-        </ol>
-      </div>
-    );
-  };
-
+function OrganizationLogo({ organization }: { organization: OrganizationId }) {
   return (
-    <section id="resume" aria-labelledby="resume-heading" className="py-12 sm:py-16 bg-[#1a1a1a] text-white">
-      <div className="text-center mb-10 sm:mb-14 px-4">
-        <h2 id="resume-heading" className="text-3xl sm:text-4xl font-bold">Resume</h2>
-      </div>
+    <Image
+      src={`/resume-logos/${organizations[organization].logo}`}
+      alt=""
+      width={56}
+      height={56}
+      className="h-12 w-12 rounded-lg border border-white/15 bg-white object-contain sm:h-14 sm:w-14"
+    />
+  );
+}
 
-      <div className="container mx-auto max-w-3xl px-4 sm:px-6 space-y-10 sm:space-y-12">
-        <div>
-          <h3 className="flex items-center text-lg sm:text-xl font-semibold text-accent uppercase tracking-[0.14em] sm:tracking-widest mb-5">
-            <FaGraduationCap className="mr-2 shrink-0" aria-hidden="true" /> Education
+export default function Resume() {
+  return (
+    <section id="resume" aria-labelledby="resume-heading" className="bg-[#1a1a1a] py-12 text-white sm:py-16">
+      <h2 id="resume-heading" className="mb-10 px-4 text-center text-3xl font-bold sm:mb-14 sm:text-4xl">
+        Resume
+      </h2>
+
+      <div className="mx-auto max-w-3xl space-y-6 px-4 sm:space-y-8 sm:px-6">
+        <div className="min-w-0 rounded-lg bg-gray-800 p-4 shadow-lg sm:p-6">
+          <h3 className="flex items-center gap-3 text-lg font-semibold leading-snug sm:text-xl">
+            <FaGraduationCap className="shrink-0 text-accent" aria-hidden="true" /> Education
           </h3>
-          <div className="space-y-4 sm:space-y-6">
-            {education.map((edu, index) => renderEducationCard(edu, `education-${index}`))}
-          </div>
+          <ul className="mt-4 divide-y divide-gray-700 border-t border-gray-700">
+            {education.map((entry) => (
+              <li key={entry.organization} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 py-4 last:pb-0 sm:gap-5 sm:py-5">
+                <OrganizationLogo organization={entry.organization} />
+                <div className="wrap-break-word">
+                  <h4 className="text-base leading-snug font-semibold sm:text-lg">{organizations[entry.organization].name}</h4>
+                  <p className="mt-1 text-[15px] leading-relaxed text-gray-200 sm:text-base">
+                    {entry.degree}<span className="text-gray-400"> · {entry.field}</span>
+                  </p>
+                  <p className="mt-1 text-sm text-gray-400">{entry.date}</p>
+                  {entry.honors && (
+                    <ul className="mt-3 list-disc space-y-1 pl-4 text-[15px] leading-relaxed text-gray-300 marker:text-accent sm:text-base">
+                      {entry.honors.map((honor) => <li key={honor}>{honor}</li>)}
+                    </ul>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div>
-          <h3 className="flex items-center text-lg sm:text-xl font-semibold text-accent uppercase tracking-[0.14em] sm:tracking-widest mb-5">
-            <FaBriefcase className="mr-2 shrink-0" aria-hidden="true" /> Experience
+        <div className="min-w-0 rounded-lg bg-gray-800 p-4 shadow-lg sm:p-6">
+          <h3 className="flex items-center gap-3 text-lg font-semibold leading-snug sm:text-xl">
+            <FaBriefcase className="shrink-0 text-accent" aria-hidden="true" /> Experience
           </h3>
-          <div className="space-y-4 sm:space-y-6">
-            {experience.map((exp, index) => renderExperienceCard(exp, `experience-${index}`))}
-          </div>
+          <ul className="mt-4 divide-y divide-gray-700 border-t border-gray-700">
+            {experience.map((entry) => {
+              const hasMultipleRoles = entry.roles.length > 1;
+
+              return (
+                <li key={entry.organization} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 py-4 last:pb-0 sm:gap-5 sm:py-5">
+                  <OrganizationLogo organization={entry.organization} />
+                  <div className="wrap-break-word">
+                    <h4 className="text-base leading-snug font-semibold sm:text-lg">{organizations[entry.organization].name}</h4>
+                    <ul className={hasMultipleRoles ? 'mt-3 space-y-4' : 'mt-1'}>
+                      {entry.roles.map((role) => (
+                        <li
+                          key={`${role.title}-${role.date}`}
+                          className={hasMultipleRoles
+                            ? 'relative pl-4 before:absolute before:top-1.5 before:left-0 before:h-1.5 before:w-1.5 before:rounded-full before:bg-accent after:absolute after:top-4 after:-bottom-4 after:left-[2.5px] after:w-px after:bg-gray-600 last:after:hidden'
+                            : undefined}
+                        >
+                          <h5 className="text-[15px] font-medium leading-snug text-gray-200 sm:text-base">{role.title}</h5>
+                          <p className="mt-1 text-sm text-gray-400">{role.date}</p>
+                          <ul className="mt-2 list-disc space-y-1.5 pl-4 text-[15px] leading-relaxed text-gray-300 marker:text-accent sm:text-base">
+                            {role.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+                          </ul>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </section>

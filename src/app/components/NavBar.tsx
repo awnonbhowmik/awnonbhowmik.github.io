@@ -40,33 +40,14 @@ const NavBar = () => {
     { name: 'Contact', id: 'contact', type: 'scroll', icon: <FaEnvelope size={15} /> },
   ];
 
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-      setIsOpen(false);
-    }
-  };
-
-  const handleNavClick = (link: NavLink) => {
-    if (link.type === 'link') {
-      setIsOpen(false);
-    } else {
-      scrollToSection(link.id);
-    }
-  };
-
-  const handleScrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    setIsOpen(false);
-  };
+  const closeMenu = () => setIsOpen(false);
 
   return (
     <nav className="fixed top-0 left-0 w-full z-50 bg-[#1a1a1a]/30 backdrop-blur-md shadow-md text-gray-100">
       <div className="max-w-6xl mx-auto flex items-center justify-between px-4 py-3">
 
         {/* Logo */}
-        <button onClick={handleScrollToTop} className="inline-flex h-11 w-11 items-center justify-center" aria-label="Scroll to top" title="Home">
+        <a href="#top" onClick={closeMenu} className="inline-flex h-11 w-11 items-center justify-center" aria-label="Scroll to top" title="Scroll to top">
           <Image
             src="/image_modified_high_contrast.webp"
             alt="Awnon Bhowmik"
@@ -75,12 +56,12 @@ const NavBar = () => {
             className="rounded-full"
             priority
           />
-        </button>
+        </a>
 
         {/* Hamburger Menu (Mobile) */}
         <button
           className="inline-flex h-11 w-11 items-center justify-center text-2xl lg:hidden"
-          onClick={() => setIsOpen(!isOpen)}
+          onClick={() => setIsOpen((open) => !open)}
           aria-label="Toggle Menu"
           aria-expanded={isOpen}
           aria-controls="mobile-navigation-menu"
@@ -96,7 +77,7 @@ const NavBar = () => {
                 key={link.name}
                 href={link.id}
                 className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition ${pathname === link.id ? 'border-accent bg-accent/10 text-accent' : 'border-gray-600 text-gray-300 hover:border-accent hover:text-accent'}`}
-                onClick={() => setIsOpen(false)}
+                onClick={closeMenu}
                 aria-label={link.name}
                 title={link.name}
               >
@@ -107,63 +88,63 @@ const NavBar = () => {
                 key={link.name}
                 href={`/#${link.id}`}
                 className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gray-600 text-gray-300 hover:border-accent hover:text-accent transition"
-                onClick={() => setIsOpen(false)}
+                onClick={closeMenu}
                 aria-label={link.name}
                 title={link.name}
               >
                 {link.icon}
               </Link>
             ) : (
-              <button
+              <a
                 key={link.name}
-                onClick={() => handleNavClick(link)}
+                href={`#${link.id}`}
+                onClick={closeMenu}
                 className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gray-600 text-gray-300 hover:border-accent hover:text-accent transition"
                 aria-label={link.name}
                 title={link.name}
               >
                 {link.icon}
-              </button>
+              </a>
             )
           ))}
         </div>
       </div>
 
       {/* Mobile Dropdown */}
-      {isOpen && (
-        <div id="mobile-navigation-menu" className="max-h-[calc(100dvh-4.25rem)] overflow-y-auto overscroll-contain lg:hidden px-4 pb-4 bg-[#1a1a1a]/95">
-          <div className="space-y-2">
-            {navLinks.map((link) => (
-              link.type === 'link' ? (
-                <Link
-                  key={link.name}
-                  href={link.id}
-                  className={`flex min-h-11 w-full items-center px-1 text-left transition ${pathname === link.id ? 'text-accent font-semibold' : 'text-gray-300 hover:text-accent'}`}
-                  onClick={() => setIsOpen(false)}
-                >
-                  {link.name}
-                </Link>
-              ) : !isHome ? (
-                <Link
-                  key={link.name}
-                  href={`/#${link.id}`}
-                  className="flex min-h-11 w-full items-center px-1 text-left text-gray-300 hover:text-accent transition"
-                  onClick={() => setIsOpen(false)}
-                >
-                  {link.name}
-                </Link>
-              ) : (
-                <button
-                  key={link.name}
-                  onClick={() => handleNavClick(link)}
-                  className="flex min-h-11 w-full items-center px-1 text-left text-gray-300 hover:text-accent transition"
-                >
-                  {link.name}
-                </button>
-              )
-            ))}
-          </div>
+      <div id="mobile-navigation-menu" hidden={!isOpen} className="max-h-[calc(100dvh-4.25rem)] overflow-y-auto overscroll-contain lg:hidden px-4 pb-4 bg-[#1a1a1a]/95">
+        <div className="space-y-2">
+          {navLinks.map((link) => (
+            link.type === 'link' ? (
+              <Link
+                key={link.name}
+                href={link.id}
+                className={`flex min-h-11 w-full items-center px-1 text-left transition ${pathname === link.id ? 'text-accent font-semibold' : 'text-gray-300 hover:text-accent'}`}
+                onClick={closeMenu}
+              >
+                {link.name}
+              </Link>
+            ) : !isHome ? (
+              <Link
+                key={link.name}
+                href={`/#${link.id}`}
+                className="flex min-h-11 w-full items-center px-1 text-left text-gray-300 hover:text-accent transition"
+                onClick={closeMenu}
+              >
+                {link.name}
+              </Link>
+            ) : (
+              <a
+                key={link.name}
+                href={`#${link.id}`}
+                onClick={closeMenu}
+                className="flex min-h-11 w-full items-center px-1 text-left text-gray-300 hover:text-accent transition"
+              >
+                {link.name}
+              </a>
+            )
+          ))}
         </div>
-      )}
+      </div>
     </nav>
   );
 };
