@@ -45,7 +45,8 @@ const education: EducationEntry[] = [
     organization: 'ctu',
     date: 'Mar 2025 – Jul 2028 (expected)',
     honors: [
-      'Dissertation: Privacy-Preserving Cybersecurity Threat Detection',
+      'Dissertation: Class-Targeted Differentially Private Training for Network Intrusion Detection: ' +
+        'A Controlled Experiment Within Design Science Research',
     ],
   },
   {

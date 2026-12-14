@@ -80,20 +80,20 @@ export default function Research() {
           {/* Text */}
           <div className="w-full lg:w-2/3 space-y-4 sm:space-y-6">
             <p className="text-base sm:text-lg text-gray-300 text-left md:text-justify leading-relaxed">
-              My doctoral work investigates the application of{' '}
-              <span className="text-accent">differential privacy</span> and{' '}
-              <span className="text-accent">privacy-preserving machine learning</span> to
-              problems in cybersecurity. The research is grounded in formal mathematical
-              methods and evaluated against practical deployment constraints.
+              A network security tool can get most of its predictions right and still
+              miss rare attacks. The network records it learns from can also reveal
+              sensitive activity. My doctoral research asks whether the tool can{' '}
+              <span className="text-accent">catch more of the attacks it tends to miss</span>{' '}
+              while protecting those records.
             </p>
 
             <p className="text-base sm:text-lg text-gray-300 text-left md:text-justify leading-relaxed">
-              A central question in this work is the tension between{' '}
-              <span className="text-accent">formal privacy guarantees</span> and{' '}
-              <span className="text-accent">operational utility</span>: when and how
-              theoretical frameworks translate into systems that remain effective in real
-              environments. This line of inquiry draws on probability theory, statistical
-              learning, and algorithm design.
+              I plan to compare two ways of choosing training examples. One gives the
+              tool more practice with the kinds of attacks it struggles to recognize
+              when privacy protections are in place. Both approaches use the same{' '}
+              <span className="text-accent">differential privacy</span> limit on what the
+              trained tool can reveal about any one record. I’ll check which attacks
+              each approach catches and how often it mistakes normal traffic for an attack.
             </p>
 
             <p className="text-base sm:text-lg text-gray-300 text-left md:text-justify leading-relaxed">
