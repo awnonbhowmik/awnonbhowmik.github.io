@@ -7,10 +7,6 @@ export default function Hero() {
       id="home"
       className="relative overflow-hidden min-h-svh flex flex-col justify-center items-center px-4 pt-24 pb-12 sm:py-24 text-center bg-[#1a1a1a] text-white"
     >
-      <div className="relative z-10 inline-flex max-w-full items-center justify-center gap-2 border border-accent/35 bg-accent/10 text-accent px-3 py-1 rounded-full text-center text-[11px] leading-relaxed uppercase tracking-[0.18em] mb-5">
-        Doctoral Researcher • Software Engineer
-      </div>
-
       {/* Name */}
       <h1 className="relative z-10 max-w-full wrap-break-word text-4xl sm:text-6xl leading-tight font-bold mb-3 tracking-tight">
         Awnon Bhowmik
