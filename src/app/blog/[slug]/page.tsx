@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getBlogPost, getBlogPosts } from '@/lib/blog';
+import { formatBlogDate, getBlogPost, getBlogPosts } from '@/lib/blog';
 import { SITE_URL } from '@/lib/site';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import remarkMath from 'remark-math';
@@ -221,11 +221,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
 
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-gray-500 text-sm">
                         <time dateTime={frontmatter.date}>
-                            {new Date(frontmatter.date).toLocaleDateString('en-US', {
-                                year: 'numeric',
-                                month: 'long',
-                                day: 'numeric'
-                            })}
+                            {formatBlogDate(frontmatter.date)}
                         </time>
 
                         <span>•</span>

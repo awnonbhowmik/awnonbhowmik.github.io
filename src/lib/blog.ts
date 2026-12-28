@@ -17,6 +17,17 @@ export interface BlogPost {
   readingTime: string;
 }
 
+const blogDateFormatter = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+
+export function formatBlogDate(date: string): string {
+  return blogDateFormatter.format(new Date(date));
+}
+
 const BLOG_DIRECTORY = path.join(process.cwd(), 'src/content/blog');
 const BLOG_SLUG_PATTERN = /^[a-zA-Z0-9_-]+$/;
 const MAX_FRONTMATTER_SIZE = 32 * 1024;

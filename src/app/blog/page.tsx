@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getBlogPosts, type BlogPost } from '@/lib/blog';
+import { formatBlogDate, getBlogPosts, type BlogPost } from '@/lib/blog';
 import Link from 'next/link';
 import Footer from '@/app/components/Footer';
 import { SITE_URL } from '@/lib/site';
@@ -41,14 +41,6 @@ export default async function BlogPage() {
     );
     const allTags = sortedPosts.flatMap((post: BlogPost) => post.frontmatter?.tags || []);
     const tags = Array.from(new Set(allTags));
-
-    const formatDate = (dateString: string) => {
-        return new Date(dateString).toLocaleDateString('en-US', {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric',
-        });
-    };
 
     return (
         <>
@@ -106,7 +98,7 @@ export default async function BlogPage() {
                                         {featuredPost.frontmatter?.excerpt || 'No excerpt available'}
                                     </p>
                                     <div className="flex flex-wrap items-center gap-3 text-sm text-gray-500">
-                                        <span>{formatDate(featuredPost.frontmatter?.date || '')}</span>
+                                        <time dateTime={featuredPost.frontmatter.date}>{formatBlogDate(featuredPost.frontmatter.date)}</time>
                                         <span>•</span>
                                         <span>{featuredPost.readingTime}</span>
                                         <span>•</span>
@@ -179,7 +171,7 @@ export default async function BlogPage() {
                                         </div>
 
                                         <div className="flex flex-wrap justify-between items-center gap-2 text-sm text-gray-500">
-                                            <span>{formatDate(post.frontmatter?.date || '')}</span>
+                                            <time dateTime={post.frontmatter.date}>{formatBlogDate(post.frontmatter.date)}</time>
                                             <span>{post.readingTime}</span>
                                         </div>
 
